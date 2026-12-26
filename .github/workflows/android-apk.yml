@@ -71,6 +71,7 @@ jobs:
           projectPath: ${{ env.UNITY_PROJECT_PATH }}
           targetPlatform: Android
           buildsPath: build
+          allowDirtyBuild: true
           buildName: CHESS_ROGUE
 
       - name: Upload APK
