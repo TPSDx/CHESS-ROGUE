@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fL --retry 3 \
-            "https://github.com/TPSDx/CHESS-ROGUE/releases/download/untagged-cf611f11cdbf8df3be2f/CHESS_ROGUE_Unity_v6_full.zip" \
+            "https://github.com/TPSDx/CHESS-ROGUE/releases/download/Chess/CHESS_ROGUE_Unity_v6_full.zip" \
             -o unity-project.zip
           unzip -q unity-project.zip -d project
           PROJECT_DIR="project/ChessRogue_Unity_Project"
