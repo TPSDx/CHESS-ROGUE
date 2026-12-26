@@ -31,6 +31,7 @@ jobs:
           test -d "${PROJECT_DIR}/Assets"
           test -d "${PROJECT_DIR}/Packages"
           test -d "${PROJECT_DIR}/ProjectSettings"
+          rm -f unity-project.zip
           echo "UNITY_PROJECT_PATH=${PROJECT_DIR}" >> "${GITHUB_ENV}"
 
       - name: Prepare Android build scene
@@ -71,7 +72,6 @@ jobs:
           targetPlatform: Android
           buildsPath: build
           buildName: CHESS_ROGUE
-          androidAppBundle: false
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
