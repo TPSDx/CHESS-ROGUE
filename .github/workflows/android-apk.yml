@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - '.github/workflows/android-apk.yml'
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -18,19 +20,12 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download Unity project from Release
-        env:
-          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          ASSET_ID="945023985"
-          curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/TPSDx/CHESS-ROGUE/releases/assets/${ASSET_ID}" | jq -e '.name == "CHESS_ROGUE_Unity_v6_full.zip" and .state == "uploaded" and .size > 0' >/dev/null
           curl -fL --retry 3 \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/octet-stream" \
-            "https://api.github.com/repos/TPSDx/CHESS-ROGUE/releases/assets/${ASSET_ID}" \
+            "https://github.com/TPSDx/CHESS-ROGUE/releases/download/untagged-cf611f11cdbf8df3be2f/CHESS_ROGUE_Unity_v6_full.zip" \
             -o unity-project.zip
-          mkdir -p project
           unzip -q unity-project.zip -d project
           PROJECT_DIR="project/ChessRogue_Unity_Project"
           test -d "${PROJECT_DIR}/Assets"
